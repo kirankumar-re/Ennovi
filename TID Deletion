@@ -1,0 +1,16 @@
+select count(*) from mipadm.hysap_tidmgt with (nolock) --81597
+WHERE (CONVERT(datetime, mipadm.hysap_tidmgt.updatedate, 102) <= GETDATE() -1)  --41495
+
+select * into mipadm.hysap_tidmgt_copy05032026 from mipadm.hysap_tidmgt --77002
+
+select count(1) from mipadm.hysap_tidmgt_copy05032026 with (nolock)
+
+delete from mipadm.hysap_tidmgt
+WHERE (CONVERT(datetime, mipadm.hysap_tidmgt.updatedate, 102) <= GETDATE() -1) --41495
+
+select count(1) from mipadm.hysap_tidmgt_a with (nolock) --510898
+
+select * into mipadm.hysap_tidmgt_a_copy05032026 from mipadm.hysap_tidmgt_a
+select count(1) from mipadm.hysap_tidmgt_a_copy05032026
+
+delete from mipadm.hysap_tidmgt_a --274220
